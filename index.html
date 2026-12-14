@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spectra · 화공소재분석 퀴즈</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#17263c;--muted:#62738b;--line:#e0e6ed;--accent:#007e77;--tint:#e3f6f3;--green:#087b4a;--red:#c73240}
+body{margin:0;background:#f4f7fa;color:var(--ink);font:16px/1.5 "Segoe UI","Apple SD Gothic Neo","Malgun Gothic",Arial,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+button,select{font:inherit;color:inherit;cursor:pointer;background:transparent;border:0;padding:0;touch-action:manipulation}
+button:disabled{cursor:default}
+button,select{transition:background-color .15s,border-color .15s}
+button:focus-visible,select:focus-visible{outline:3px solid #40a9e8;outline-offset:3px}
+.wrap{width:min(1152px,93%);margin:auto}
+header{background:white;border-bottom:1px solid var(--line)}
+.top,.brand,nav,nav button,.row,.group,.btn,.hint,.band,.tag,.mark,.choice,.letter,.icon,.status,.legend,.resume{display:flex;align-items:center}
+.top,.row,.resume{justify-content:space-between}
+.top{height:78px}
+.brand{gap:10px;font-size:26px;letter-spacing:-1px;font-weight:750}
+.brand span{border-left:1px solid #d5dce4;padding-left:20px;margin-left:10px;letter-spacing:-.6px;color:#4a5c73;font-size:17px;line-height:1.2;font-weight:650}
+nav{height:100%;gap:26px}
+nav button{gap:7px;color:#607087;position:relative;height:100%;font-size:15px;letter-spacing:-.4px;font-weight:600;padding:0 3px}
+nav button[aria-pressed=true]{color:var(--accent)}
+nav button[aria-pressed=true]:after{content:'';position:absolute;inset:auto 0 0;height:3px;background:#008c83;border-radius:3px 3px 0 0}
+.count{font-size:13px;min-width:22px;border-radius:8px;background:#f0f3f7;padding:1px 6px}
+[aria-pressed=true] .count{background:var(--tint)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 334px;gap:26px;align-items:start;margin:38px auto 50px}
+article,aside,.box,dialog{box-shadow:0 4px 14px #193b6210,0 1px 2px #25395406;border-radius:20px;border:1px solid var(--line);background:white;overflow:hidden}
+.band{height:112px;padding:0 36px;background:linear-gradient(110deg,#0f233c 15%,#123350 72%,#0c3948);color:white;isolation:isolate;position:relative;gap:18px}
+.wave{position:absolute;z-index:-1;right:0;bottom:0;height:100%;width:57%;pointer-events:none}
+.num{font:700 32px/1.1 "Segoe UI",Arial,sans-serif;letter-spacing:-1.2px;white-space:nowrap}
+.num small{color:#66e6d5;font-size:inherit;margin-right:3px}
+.tag{border-left:1px solid #ffffff45;padding-left:18px;gap:10px;font-size:16px;font-weight:600;letter-spacing:-.4px}
+.tag b{color:#8cebe2;font-size:15px}
+.mark{margin-left:auto;justify-content:center;width:40px;height:40px;color:white;background:#0c324c99;border:1px solid #ffffff55;border-radius:12px;flex-shrink:0}
+.mark[aria-pressed=true]{color:#ffdc78;background:#102c45}
+.mark[aria-pressed=true] svg{fill:currentColor}
+.content{padding:32px 36px 30px}
+h1,h2,p,h3{margin:0}
+h1{font-size:clamp(23px,2vw,27px);line-height:1.38;letter-spacing:-.65px;font-weight:680;color:#122136;word-break:normal;text-wrap:pretty}
+h1.long{font-size:21px}
+.trans{font-size:16px;line-height:1.55;color:#51617a;margin-top:6px;letter-spacing:-.34px;display:block}
+.prompt{margin-top:10px;font-size:18px}
+.choices{display:grid;gap:13px;margin-top:27px}
+.choice{border-radius:13px;border:1.5px solid #dbe2eb;padding:15px 18px;min-height:74px;width:100%;gap:16px;text-align:left;box-shadow:0 1px 2px #152f4d04}
+.letter{width:36px;height:36px;flex-shrink:0;justify-content:center;background:#eff3f8;color:#485b73;border-radius:10px;font:600 17px "Segoe UI",Arial,sans-serif}
+.en{font:500 18px/1.45 "Segoe UI",Arial,sans-serif;letter-spacing:-.13px;word-break:normal;display:block}
+.icon{border:1.7px solid #c1cdda;border-radius:50%;width:20px;height:20px;flex-shrink:0;margin-left:auto;justify-content:center}
+.choice:disabled{opacity:1}
+.choice.good{background:#ebfaf2;border-color:#2eaf72;color:#065f3a}
+.choice.bad{background:#fff1f1;border-color:#e75b67;color:#a32132}
+.good .letter,.good .icon{background:#09935b;color:white;border:0}
+.bad .letter,.bad .icon{background:#d93f50;color:white;border:0}
+.good .trans,.bad .trans{color:inherit}
+.good .en,.bad .en{font-weight:650}
+.status{gap:6px;font-weight:700;font-size:15px;margin:0 0 8px}
+.status.good{color:var(--green)}.status.bad{color:var(--red)}
+.note{padding:17px 20px;border-radius:13px;background:#f4f7fb;color:#344861;margin-top:19px;letter-spacing:-.3px;line-height:1.65}
+.actions{border-top:1px solid #e8edf2;padding:22px 36px;gap:8px}
+.btn{padding:0 21px;height:47px;border-radius:11px;background:#fff;border:1px solid #d8e0e9;font-weight:650;font-size:15px;gap:7px;justify-content:center;white-space:nowrap;letter-spacing:-.25px}
+.btn:disabled{color:#98a6b7;background:#fafbfc;border-color:#e5eaf0}
+.btn.primary{color:white;background:var(--accent);border-color:var(--accent)}
+.hint{gap:7px;color:var(--muted);font-size:14px;letter-spacing:-.45px;text-align:center;justify-content:center}
+aside,.box{padding:25px}
+h2,h3{font-size:18px;letter-spacing:-.65px}
+h3{font-size:16px}
+.reset,.sub{font-size:14px;font-weight:500;color:var(--muted);display:flex;gap:5px;align-items:center}
+.progress{margin:21px 0 11px;font-size:15px;color:var(--muted);line-height:1.1}
+.progress b{font-size:24px;color:var(--ink)}
+.progress strong{color:var(--accent);font-size:17px}
+.track{height:8px;background:#eaf0f5;border-radius:9px;overflow:hidden}
+.track div{background:#009d92;height:100%;border-radius:9px}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);margin:22px 0 25px}
+.summary div{text-align:center;color:#5d7087;font-size:14px}
+.summary div+div{border-left:1px solid #e4eaf0}
+.summary b{font-size:21px;display:block;line-height:1.25;margin-top:4px;color:var(--ink)}
+.summary div:first-child b{color:var(--green)}
+.summary div:nth-child(2) b{color:var(--red)}
+.listtop{border-top:1px solid var(--line);padding-top:21px;margin-bottom:16px}
+.picker{position:relative}
+.picker svg{position:absolute;right:8px;top:9px;pointer-events:none}
+select{appearance:none;border:1px solid #dae2eb;padding:5px 28px 5px 10px;border-radius:8px;font-size:14px;color:#43566c;height:34px;background:white}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+.cell{background:#f0f4f8;font-size:14px;font-weight:600;aspect-ratio:1;border-radius:8px;color:#42566e;position:relative}
+.cell.good{color:var(--green);background:#d9f5e7}
+.cell.bad{color:var(--red);background:#ffe1e4}
+.cell[aria-current=true]{background:var(--accent);color:white;box-shadow:0 2px 5px #00837930}
+.cell.saved:before{content:'';position:absolute;right:3px;top:-1px;background:#efad26;width:7px;height:10px;clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%)}
+.legend{margin-top:18px;font-size:13px;gap:14px;color:#617187;justify-content:center}
+.legend span{display:flex;align-items:center;gap:5px}
+.legend i{width:10px;height:10px;border-radius:3px;background:#edf1f6}
+.legend span:first-child i{background:var(--accent)}
+.legend span:nth-child(2) i{background:#79d3a9}
+.legend span:nth-child(3) i{background:#ff9fa8}
+#mobile{display:none}
+.sr{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+dialog{color:var(--ink);width:min(410px,92%);padding:27px;max-height:90dvh;overflow:auto}
+dialog::backdrop{background:#0c213a70;backdrop-filter:blur(3px)}
+dialog p{margin:14px 0 22px;color:#53657b}
+.group{justify-content:flex-end;gap:8px;flex-wrap:wrap}
+dialog .cell{max-height:40px}
+table{width:100%;border-spacing:0;margin:20px 0 0;border-radius:10px;overflow:hidden;font-size:15px;text-align:center;border:1px solid var(--line);table-layout:fixed}
+th,td{padding:8px 2px;font-weight:500;word-break:normal}
+th{background:#edf4f8;font-weight:650}
+th:first-child{width:27%}th:last-child{width:22%}
+@media(hover:hover){nav button:hover,.reset:hover{color:var(--accent)}.choice:enabled:hover{background:#f2fbfa;border-color:#008c83}.choice:enabled:hover .letter{background:#d9f2ee;color:var(--accent)}.cell:hover,.mark:hover{box-shadow:inset 0 0 0 2px #44b6af}.btn:enabled:hover{background:#edf4f7}.btn.primary:hover{background:#04665f}}
+@media(max-width:1080px){.layout{grid-template-columns:minmax(0,1fr) 300px;gap:19px}.content{padding:26px}.band,.actions{padding-left:26px;padding-right:26px}aside{padding:20px}.hint{max-width:195px}.hint svg{display:none}.grid{gap:6px}.cell{border-radius:7px}.wave{width:48%}.en{font-size:17px}}
+@media(max-width:870px){.layout{display:block;max-width:720px;margin:20px auto}.top{max-width:720px}.brand span{display:none}#side{display:none}#mobile{display:block;margin-bottom:14px}.resume{width:100%;font-size:15px;gap:12px}.resume .track{flex:1}.resume strong{color:var(--accent)}.resume .sub{color:#42566e}.hint{max-width:none}.wave{width:50%}}
+@media(max-width:620px){.wrap{width:93%}.top{flex-direction:column;align-items:stretch;height:auto}.brand{font-size:21px;gap:7px;padding:13px 2px 5px}.brand svg{width:29px;height:29px}.brand span{display:block;font-size:15px;margin-left:5px;padding-left:12px}nav{height:48px;justify-content:space-between;gap:0}nav button{font-size:14px;gap:5px}nav svg{width:17px}.count{min-width:19px;font-size:12px;padding:1px 5px}.layout{margin-top:16px}.band{height:78px;padding:0 18px;gap:12px}.num{font-size:24px}.tag{font-size:14px;gap:6px;padding-left:12px}.tag b{font-size:13px}.mark{width:34px;height:34px;border-radius:10px}.wave{width:42%;opacity:.75}.content{padding:22px 17px}.choices{gap:11px;margin-top:20px}.choice{gap:11px;padding:13px 11px;min-height:62px}.letter{width:29px;height:31px;font-size:15px;border-radius:8px}.en,.trans{font-size:16px}.icon{width:17px;height:17px}h1{font-size:21px;letter-spacing:-.45px}h1.long{font-size:18px}.actions{padding:15px 17px;flex-wrap:wrap}.hint{order:-1;flex:0 0 100%;font-size:13px;margin-bottom:6px}.btn{height:44px;padding:0 16px}.actions .btn{flex:1}.note{font-size:15px;padding:14px}article{border-radius:16px}dialog{padding:20px}table{font-size:12px}.resume{padding:0 3px;font-size:14px}}
+@media(max-width:365px){nav svg,.icon:empty{display:none}.tag{flex-direction:column;align-items:start;gap:0}.layout .resume{gap:6px}.choice{gap:8px}.content{padding:18px 12px}.legend{gap:8px}}
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23008980'/%3E%3Cpath d='M5 22H12L16 7L22 33L27 15L30 22H35' stroke='white' fill='none' stroke-width='3'/%3E%3C/svg%3E">
+</head>
+<body>
+<header><div class="wrap top">
+<div class="brand"><svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#00867e"/><path d="M6 22H12L16 8L22 32L27 15L30 22H34" stroke="white" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>Spectra<span>화공소재분석</span></div>
+<nav aria-label="학습 모드" id="tabs"></nav>
+</div></header>
+<main class="wrap layout">
+<div id="mobile"></div>
+<article id="paper"></article>
+<aside id="side"></aside>
+</main>
+<dialog id="modal" aria-labelledby="heading"></dialog>
+<div class="sr" aria-live="polite" id="live"></div>
+<script>const bank = [
+{"id":"w1-1","q":"What is the main purpose of instrumental analysis?","o":["To memorize instrument names","To convert chemical/material information into measurable signals","To avoid calibration","To replace all chemical reasoning"],"key":1,"k":"기기분석의 주된 목적은 무엇인가?","note":"분석 기기는 시료의 특성을 빛의 흡수량이나 전류처럼 측정할 수 있는 신호로 바꿔요.","ko":["기기 이름을 암기하는 것","화학적 정보나 소재에 관한 정보를 측정 가능한 신호로 바꾸는 것","검량 과정을 피하는 것","모든 화학적 추론을 대체하는 것"]},
+{"id":"w1-2","q":"Which technique is commonly strong for quantitative concentration analysis?","o":["UV–vis spectroscopy","NMR only","FTIR only","Visual inspection only"],"key":0,"k":"농도를 정량 분석할 때 일반적으로 강점을 보이는 기법은 무엇인가?","note":"UV–vis에서는 선형 범위 안에서 흡광도와 농도가 비례하므로 검량선으로 농도를 구할 수 있어요.","ko":["자외선·가시광선 분광법","핵자기공명법(NMR)만 사용","푸리에 변환 적외선 분광법(FTIR)만 사용","육안 검사만 실시"]},
+{"id":"w1-3","q":"FTIR spectroscopy is especially useful for identifying:","o":["Mobile phase flow rate","Functional groups and molecular vibrations","Mass-to-charge ratio","Sampling frequency"],"key":1,"k":"FTIR 분광법은 특히 무엇을 확인하는 데 유용한가?","note":"작용기마다 특징적인 진동이 있어 적외선을 흡수하는 파수로 작용기를 파악할 수 있어요.","ko":["이동상의 유속","작용기와 분자 진동","질량 대 전하비","샘플링 주파수"]},
+{"id":"w1-4","q":"What is the first role of chromatography in complex samples?","o":["To generate magnetic resonance","To separate components before detection","To remove all noise automatically","To replace detectors"],"key":1,"k":"복잡한 시료에서 크로마토그래피가 가장 먼저 하는 역할은 무엇인가?","note":"성분마다 정지상과 이동상에 대한 친화도가 달라 서로 다른 시간에 검출기에 도달해요.","ko":["자기공명을 일으키는 것","검출 전에 성분들을 분리하는 것","모든 잡음을 자동으로 제거하는 것","검출기를 대체하는 것"]},
+{"id":"w1-5","q":"Which instrument pair is suitable for volatile compounds in a complex mixture?","o":["GC–MS","NMR–UV only","FTIR without separation","pH meter only"],"key":0,"k":"복잡한 혼합물 속 휘발성 화합물 분석에 적합한 기기 조합은 무엇인가?","note":"GC로 휘발성 성분을 분리한 뒤 MS로 각 성분의 질량 스펙트럼을 얻어요.","ko":["기체 크로마토그래피와 질량분석법","핵자기공명법과 자외선 분광법만 사용","분리 과정 없이 FTIR 사용","pH 측정기만 사용"]},
+{"id":"w1-6","q":"Which question is mainly qualitative?","o":["How much caffeine is in coffee?","What is the detection limit?","Is the unknown powder cocaine?","What is the standard deviation?"],"key":2,"k":"다음 중 주로 정성 분석에 해당하는 질문은 무엇인가?","note":"정성 분석은 ‘무엇인가’를, 정량 분석은 ‘얼마나 들어 있는가’를 물어요.","ko":["커피에 카페인이 얼마나 들어 있는가?","검출 한계는 얼마인가?","미지의 분말은 코카인인가?","표준편차는 얼마인가?"]},
+{"id":"w2-1","q":"In instrumental analysis, what is noise?","o":["The useful part of the measurement directly related to the analyte","Random or unwanted fluctuation in repeated or continuous measurements","The concentration of the analyte in the sample","The calibration curve used to quantify an unknown sample"],"key":1,"k":"기기분석에서 잡음이란 무엇인가?","note":"같은 시료를 반복 측정할 때 신호가 불규칙하게 흔들리는 것이 대표적인 잡음이에요.","ko":["측정값 중 분석 대상 물질과 직접 관련된 유용한 부분","반복 또는 연속 측정에서 나타나는 무작위 변동이나 원치 않는 변동","시료 속 분석 대상 물질의 농도","미지 시료를 정량하는 데 쓰는 검량선"]},
+{"id":"w2-2","q":"Which expression best represents a real measured signal?","o":["Measured signal = analytical signal + noise","Measured signal = concentration − calibration","Measured signal = wavelength × frequency","Measured signal = detector type + sample name"],"key":0,"k":"실제로 측정한 신호를 가장 잘 나타내는 식은 무엇인가?","note":"기기가 기록한 값에는 분석 물질에서 오는 신호와 측정 중 생긴 잡음이 함께 들어 있어요.","ko":["측정 신호 = 분석 신호 + 잡음","측정 신호 = 농도 − 검량","측정 신호 = 파장 × 진동수","측정 신호 = 검출기 종류 + 시료 이름"]},
+{"id":"w2-3","q":"A peak height is 300 units, and the estimated noise standard deviation σ is 15 units. What is the signal-to-noise ratio?","o":["5","15","20","4500"],"key":2,"k":"피크 높이가 300단위이고 추정한 잡음의 표준편차 σ가 15단위이다. 신호 대 잡음비는 얼마인가?","note":"신호 대 잡음비 S/N = 피크 높이 ÷ 잡음의 표준편차 = 300 ÷ 15 = 20이에요.","ko":["5배","15배","20배","4,500배"]},
+{"id":"w2-4","q":"For random white noise, how does ensemble averaging improve the signal-to-noise ratio?","o":["S/N improves in proportion to N","S/N improves in proportion to √N","S/N decreases in proportion to √N","S/N is unchanged regardless of repeated measurements"],"key":1,"k":"무작위 백색 잡음이 있을 때 앙상블 평균은 신호 대 잡음비를 어떻게 개선하는가?","note":"독립적인 측정값 N개를 평균하면 잡음의 표준편차는 원래의 1/√N이 돼요. 4번 평균하면 S/N은 2배가 돼요.","ko":["S/N이 N에 비례해 증가한다","S/N이 √N에 비례해 증가한다","S/N이 √N에 비례해 감소한다","반복 측정 횟수와 관계없이 S/N은 변하지 않는다"]},
+{"id":"w2-5","q":"What is the main risk of excessive smoothing in instrumental data analysis?","o":["It can distort or remove real analytical features","It always increases chemical concentration","It converts all qualitative data into quantitative data","It prevents any digital data from being stored"],"key":0,"k":"기기 데이터 분석에서 평활화를 지나치게 할 때 가장 큰 위험은 무엇인가?","note":"평활화 구간이 너무 넓으면 좁은 피크까지 함께 뭉개져요.","ko":["실제 분석 신호의 특징을 왜곡하거나 없앨 수 있다","화학 물질의 농도를 항상 높인다","모든 정성 데이터를 정량 데이터로 바꾼다","어떤 디지털 데이터도 저장할 수 없게 한다"]},
+{"id":"w2-6","q":"In analog-to-digital conversion, what does bit depth primarily determine?","o":["How finely the signal amplitude is divided into digital levels","The chemical identity of the analyte","The physical length of the sample holder","The mobile phase used in chromatography"],"key":0,"k":"아날로그 신호를 디지털 신호로 변환할 때 비트 깊이는 주로 무엇을 결정하는가?","note":"n비트이면 진폭을 2ⁿ단계로 구분해요. 예를 들어 8비트는 256단계예요.","ko":["신호의 진폭을 얼마나 세밀한 디지털 단계로 나누는지","분석 대상 물질의 화학적 정체","시료 홀더의 물리적 길이","크로마토그래피에서 사용하는 이동상"]},
+{"id":"w3-1","q":"Which physical process is primarily measured in molecular UV–vis spectroscopy?","o":["Nuclear spin relaxation","Electronic transitions caused by photon absorption","Molecular mass-to-charge separation","Heat flow during phase transition"],"key":1,"k":"분자 UV–vis 분광법에서 주로 측정하는 물리적 과정은 무엇인가?","note":"분자가 자외선이나 가시광선의 에너지를 흡수하면 전자가 더 높은 에너지 준위로 올라가요.","ko":["핵스핀 이완","광자 흡수로 인한 전자 전이","분자의 질량 대 전하비에 따른 분리","상전이 중의 열 흐름"]},
+{"id":"w3-2","q":"Which equation correctly expresses Beer’s law?","o":["A = εbc","A = mc²","I = V/R","pH = −log[OH⁻]"],"key":0,"k":"비어 법칙을 올바르게 나타낸 식은 무엇인가?","note":"A = εbc에서 ε는 몰 흡광 계수, b는 광로 길이, c는 농도예요.","ko":["흡광도 = 몰 흡광 계수 × 광로 길이 × 농도","A = 질량 × 광속의 제곱","전류 = 전압 ÷ 저항","pH = 수산화 이온 농도의 상용로그에 음수를 취한 값"]},
+{"id":"w3-3","q":"In Beer’s law, what does b represent?","o":["Baseline noise","Bandwidth","Optical path length","Blank concentration"],"key":2,"k":"비어 법칙에서 b는 무엇을 나타내는가?","note":"b는 빛이 시료 안에서 이동한 거리예요. 일반적인 큐벳의 광로 길이는 1 cm예요.","ko":["바탕선 잡음","대역폭","광로 길이","바탕 시료의 농도"]},
+{"id":"w3-4","q":"If transmittance decreases, what generally happens to absorbance?","o":["It decreases","It increases","It becomes zero","It becomes independent of concentration"],"key":1,"k":"투과도가 감소하면 일반적으로 흡광도는 어떻게 되는가?","note":"흡광도 A = −log₁₀T예요. 투과도 T가 0.1에서 0.01로 줄면 흡광도는 1에서 2로 커져요.","ko":["감소한다","증가한다","0이 된다","농도와 무관해진다"]},
+{"id":"w3-5","q":"Why is UV–vis often useful for quantitative analysis?","o":["Absorbance can be proportional to concentration in a valid linear range","It directly gives molecular connectivity","It separates complex mixtures by retention time","It measures m/z values"],"key":0,"k":"UV–vis가 정량 분석에 자주 유용한 이유는 무엇인가?","note":"파장과 광로 길이를 고정하면 선형 범위에서 A = εbc를 이용해 농도 c를 구할 수 있어요.","ko":["유효한 선형 범위에서 흡광도가 농도에 비례할 수 있다","분자 안의 원자 간 연결 관계를 직접 알려 준다","머무름 시간으로 복잡한 혼합물을 분리한다","질량 대 전하비를 측정한다"]},
+{"id":"w3-6","q":"Which condition commonly causes deviation from Beer’s law?","o":["Very high concentration or high absorbance","Using a clean blank","Measuring in the linear range","Repeating measurements"],"key":0,"k":"어떤 조건에서 비어 법칙으로부터의 편차가 흔히 발생하는가?","note":"고농도에서는 분자 간 상호작용이 커지고, 흡광도가 높으면 투과광이 약해져 미광의 영향이 커질 수 있어요.","ko":["매우 높은 농도 또는 높은 흡광도","깨끗한 바탕 시료 사용","선형 범위 안에서 측정","반복 측정"]},
+{"id":"w3-7","q":"What is the role of the monochromator or wavelength selector in a UV–vis instrument?","o":["It selects the wavelength that reaches the sample","It converts concentration into mass","It cools the detector to 77 K","It separates compounds by volatility"],"key":0,"k":"UV–vis 기기에서 단색화 장치 또는 파장 선택기의 역할은 무엇인가?","note":"여러 파장이 섞인 광원에서 측정하려는 좁은 파장 범위의 빛을 골라내요.","ko":["시료에 도달하는 빛의 파장을 선택한다","농도를 질량으로 변환한다","검출기를 77 K까지 냉각한다","휘발성에 따라 화합물을 분리한다"]},
+{"id":"w3-8","q":"Why is a blank/reference measurement important in UV–vis analysis?","o":["It removes or corrects background contributions from solvent, cuvette, and instrument baseline","It increases the molecular weight of the analyte","It prevents all chemical reactions","It eliminates the need for calibration"],"key":0,"k":"UV–vis 분석에서 바탕 시료 또는 기준 시료의 측정이 중요한 이유는 무엇인가?","note":"분석 물질을 뺀 상태에서 측정한 값을 기준으로 삼으면 분석 물질 자체의 흡광도를 구할 수 있어요.","ko":["용매, 큐벳, 기기 바탕선에서 오는 배경 신호를 제거하거나 보정한다","분석 물질의 분자량을 높인다","모든 화학 반응을 막는다","검량할 필요를 없앤다"]},
+{"id":"w4-1","q":"What physical process is primarily measured in infrared spectroscopy?","o":["Electronic transition","Molecular vibration","Mass-to-charge separation","Nuclear spin relaxation"],"key":1,"k":"적외선 분광법에서 주로 측정하는 물리적 과정은 무엇인가?","note":"분자가 진동 에너지 준위의 차이에 해당하는 적외선을 흡수하면 진동 상태가 바뀌어요.","ko":["전자 전이","분자 진동","질량 대 전하비에 따른 분리","핵스핀 이완"]},
+{"id":"w4-2","q":"Which condition must be satisfied for a vibration to be IR-active?","o":["The molecule must be colored","The vibration must change the dipole moment","The sample must be volatile","The molecule must contain a metal ion"],"key":1,"k":"진동이 적외선 활성(IR-active)을 가지려면 어떤 조건을 만족해야 하는가?","note":"진동하는 동안 쌍극자 모멘트가 변해야 적외선의 전기장과 상호작용할 수 있어요.","ko":["분자에 색이 있어야 한다","진동에 따라 쌍극자 모멘트가 변해야 한다","시료가 휘발성이어야 한다","분자가 금속 이온을 포함해야 한다"]},
+{"id":"w4-3","q":"A nonlinear molecule with N atoms has how many vibrational normal modes?","o":["3N","3N − 5","3N − 6","N − 3"],"key":2,"k":"원자 N개로 이루어진 비선형 분자에는 몇 개의 기준 진동 모드가 있는가?","note":"전체 자유도 3N에서 병진 3개와 회전 3개를 빼면 3N − 6개예요. 선형 분자는 회전이 2개라 3N − 5개예요.","ko":["원자 수의 3배","원자 수의 3배에서 5를 뺀 값","원자 수의 3배에서 6을 뺀 값","원자 수에서 3을 뺀 값"]},
+{"id":"w4-4","q":"How many vibrational modes does methane, CH₄, have?","o":["3","4","9","15"],"key":2,"k":"메테인(CH₄)의 진동 모드는 몇 개인가?","note":"CH₄는 탄소 1개와 수소 4개로 이루어진 비선형 분자예요. 3N − 6 = 3 × 5 − 6 = 9개예요.","ko":["3개","4개","9개","15개"]},
+{"id":"w4-5","q":"Which region is commonly called the fingerprint region in IR spectroscopy?","o":["1500–500 cm⁻¹","4000–2500 cm⁻¹","250–100 cm⁻¹","7000–5000 cm⁻¹"],"key":0,"k":"적외선 분광법에서 일반적으로 지문 영역이라고 부르는 구간은 어디인가?","note":"약 1,500 cm⁻¹ 아래에서는 화합물마다 고유한 복합 진동 패턴이 나타나 물질을 식별하는 데 유용해요.","ko":["파수 1,500-500 cm⁻¹","파수 4,000-2,500 cm⁻¹","파수 250-100 cm⁻¹","파수 7,000-5,000 cm⁻¹"]},
+{"id":"w4-6","q":"What does FTIR mathematically convert into an IR spectrum?","o":["A chromatogram","An interferogram","A mass spectrum","A pH curve"],"key":1,"k":"FTIR은 무엇을 수학적으로 변환하여 적외선 스펙트럼을 얻는가?","note":"광로차에 따른 빛의 세기를 기록한 간섭도를 푸리에 변환하면 파수별 스펙트럼을 얻어요.","ko":["크로마토그램","간섭도","질량 스펙트럼","pH 곡선"]},
+{"id":"w4-7","q":"What is the central optical component of most FTIR instruments?","o":["Michelson interferometer","GC column","pH electrode","Mass analyzer"],"key":0,"k":"대부분의 FTIR 기기에서 핵심 광학 부품은 무엇인가?","note":"마이컬슨 간섭계는 빛을 두 경로로 나누고 다시 합쳐 광로차에 따른 간섭 신호를 만들어요.","ko":["마이컬슨 간섭계","기체 크로마토그래피 컬럼","pH 전극","질량 분석관"]},
+{"id":"w4-8","q":"Which sampling method is often most practical for polymer films and surfaces?","o":["ATR-FTIR","Gas cell only","Flame atomization","Capillary electrophoresis"],"key":0,"k":"고분자 필름과 표면을 분석할 때 흔히 가장 실용적인 시료 측정법은 무엇인가?","note":"ATR은 시료를 결정에 밀착시키면 표면 가까이에 침투하는 빛으로 측정할 수 있어요.","ko":["감쇠 전반사 푸리에 변환 적외선 분광법","기체 셀만 사용","불꽃 원자화법","모세관 전기영동법"]},
+{"id":"w4-9","q":"Which factor can create misleading FTIR intensity changes?","o":["ATR contact pressure or sample thickness","A properly measured background","Repeating the measurement","Using a clean sample holder"],"key":0,"k":"FTIR에서 어떤 요인이 잘못 해석할 수 있는 신호 세기 변화를 일으키는가?","note":"같은 물질도 ATR 결정과의 접촉 정도나 투과 측정 시의 두께에 따라 피크 세기가 달라져요.","ko":["ATR 접촉 압력 또는 시료 두께","올바르게 측정한 배경 신호","측정의 반복","깨끗한 시료 홀더 사용"]},
+{"id":"w4-10","q":"Which comparison between UV–vis and FTIR is most accurate?","o":["UV–vis measures vibrations; FTIR measures electronic transitions","UV–vis is often strong for quantification; FTIR is often strong for functional-group identification","FTIR separates volatile compounds better than GC","UV–vis and FTIR always give identical molecular information"],"key":1,"k":"UV–vis와 FTIR을 비교한 설명 중 가장 정확한 것은 무엇인가?","note":"UV–vis는 전자 전이에 의한 흡광도를, FTIR은 분자 진동에 따른 적외선 흡수를 측정해요.","ko":["UV–vis는 진동을, FTIR은 전자 전이를 측정한다","UV–vis는 정량에, FTIR은 작용기 확인에 강점을 보이는 경우가 많다","FTIR은 GC보다 휘발성 화합물을 더 잘 분리한다","UV–vis와 FTIR은 항상 동일한 분자 정보를 제공한다"]},
+{"id":"w5-1","q":"Which physical process is the basis of Raman spectroscopy?","o":["Absorption of infrared light by molecular vibrations","Inelastic scattering of monochromatic light","Separation of analytes by retention time","Ionization followed by mass-to-charge detection"],"key":1,"k":"라만 분광법의 기초가 되는 물리적 과정은 무엇인가?","note":"라만 산란에서는 빛과 분자가 에너지를 주고받아 산란광의 에너지가 입사광과 달라져요.","ko":["분자 진동에 의한 적외선 흡수","단색광의 비탄성 산란","머무름 시간에 따른 분석 물질의 분리","이온화 후 질량 대 전하비 검출"]},
+{"id":"w5-2","q":"What is Rayleigh scattering?","o":["Scattering with no change in photon energy","Scattering where the photon loses energy to the molecule","Scattering where the photon gains energy from the molecule","Absorption of a photon followed by fluorescence emission"],"key":0,"k":"레일리 산란이란 무엇인가?","note":"레일리 산란은 탄성 산란이므로 입사광과 산란광의 에너지와 진동수가 같아요.","ko":["광자의 에너지가 변하지 않는 산란","광자가 분자에 에너지를 잃는 산란","광자가 분자로부터 에너지를 얻는 산란","광자를 흡수한 후 형광을 방출하는 현상"]},
+{"id":"w5-3","q":"In Stokes Raman scattering, what happens to the scattered photon?","o":["It has the same energy as the incident photon","It loses energy because the molecule gains vibrational energy","It gains energy because the molecule loses vibrational energy","It is absorbed completely and no scattered photon is detected"],"key":1,"k":"스토크스 라만 산란에서 산란된 광자에는 어떤 일이 일어나는가?","note":"광자가 에너지 일부를 분자에 전달하므로 산란광의 진동수는 낮아지고 파장은 길어져요.","ko":["입사 광자와 에너지가 같다","분자가 진동 에너지를 얻으므로 광자는 에너지를 잃는다","분자가 진동 에너지를 잃으므로 광자는 에너지를 얻는다","완전히 흡수되어 산란 광자가 검출되지 않는다"]},
+{"id":"w5-4","q":"What is the primary Raman selection rule?","o":["The vibration must change the molecular dipole moment","The vibration must change molecular polarizability","The molecule must be volatile","The molecule must absorb visible light strongly"],"key":1,"k":"라만 분광법의 핵심 선택 규칙은 무엇인가?","note":"분극률은 외부 전기장에 의해 전자구름이 얼마나 쉽게 변형되는지를 나타내요. 라만 활성의 조건은 진동에 따른 분극률 변화예요.","ko":["진동에 따라 분자의 쌍극자 모멘트가 변해야 한다","진동에 따라 분자의 분극률이 변해야 한다","분자가 휘발성이어야 한다","분자가 가시광선을 강하게 흡수해야 한다"]},
+{"id":"w5-5","q":"Which statement best describes the relationship between Raman spectroscopy and FTIR?","o":["They are complementary because they follow different selection rules","They always show identical peaks with identical intensities","Raman measures only electronic transitions, while FTIR measures only mass-to-charge ratio","FTIR requires a laser source, while Raman requires a broadband IR source"],"key":0,"k":"라만 분광법과 FTIR의 관계를 가장 잘 설명한 것은 무엇인가?","note":"라만은 분극률 변화에, 적외선은 쌍극자 모멘트 변화에 민감해서 서로 다른 진동을 관찰할 수 있어요.","ko":["선택 규칙이 달라 서로 보완한다","항상 같은 위치에 같은 세기의 피크가 나타난다","라만은 전자 전이만 측정하고 FTIR은 질량 대 전하비만 측정한다","FTIR에는 레이저 광원이, 라만에는 광대역 적외선 광원이 필요하다"]},
+{"id":"w5-6","q":"For CO₂, why is the symmetric stretch Raman-active but weak or absent in IR?","o":["It changes polarizability but does not create a strong dipole-moment change","It changes mass-to-charge ratio but not retention time","It absorbs only X-rays and not visible light","It is forbidden in both Raman and IR spectroscopy"],"key":0,"k":"CO₂의 대칭 신축 진동이 라만에서는 활성이지만 적외선에서는 약하거나 나타나지 않는 이유는 무엇인가?","note":"두 C=O 결합이 대칭으로 늘어나면 양쪽 쌍극자가 상쇄돼요. 이때 전자구름의 분극률은 변할 수 있어요.","ko":["분극률은 변하지만 쌍극자 모멘트에는 큰 변화가 생기지 않는다","질량 대 전하비는 변하지만 머무름 시간은 변하지 않는다","가시광선은 흡수하지 않고 X선만 흡수한다","라만과 적외선 분광법 모두에서 금지된 진동이다"]},
+{"id":"w5-7","q":"Which component of a Raman spectrometer is used to remove the intense Rayleigh laser line before detection?","o":["Notch or edge filter","Sample holder only","Magnetic sector analyzer","Gas chromatography column"],"key":0,"k":"라만 분광기에서 검출 전에 강한 레일리 산란 레이저 선을 제거하는 부품은 무엇인가?","note":"레이저와 같은 파장의 강한 빛을 필터로 차단하면 그 주변의 약한 라만 신호를 검출하기 쉬워져요.","ko":["노치 필터 또는 에지 필터","시료 홀더만 사용","자기 섹터 분석기","기체 크로마토그래피 컬럼"]},
+{"id":"w5-8","q":"Why can fluorescence be a major problem in Raman spectroscopy?","o":["It can overwhelm the weak Raman signal","It makes all Raman peaks shift to zero cm⁻¹","It eliminates the need for laser excitation","It converts Raman scattering into gas chromatography"],"key":0,"k":"형광이 라만 분광법에서 큰 문제가 될 수 있는 이유는 무엇인가?","note":"넓은 파장 범위에서 발생하는 강한 형광이 배경 신호를 높여 약한 라만 피크를 가려요.","ko":["약한 라만 신호를 덮어 버릴 수 있다","모든 라만 피크를 0 cm⁻¹로 이동시킨다","레이저로 들뜨게 할 필요를 없앤다","라만 산란을 기체 크로마토그래피로 바꾼다"]},
+{"id":"w5-9","q":"According to the Raman laser-wavelength trade-off, which statement is most appropriate?","o":["Shorter excitation wavelength can increase Raman intensity but may increase fluorescence or damage risk","Longer excitation wavelength always gives stronger Raman intensity and stronger fluorescence","Laser wavelength has no effect on Raman signal or fluorescence","Only ultraviolet lasers can produce Raman scattering"],"key":0,"k":"라만 레이저의 파장을 선택할 때 생기는 장단점을 가장 잘 설명한 것은 무엇인가?","note":"짧은 파장은 라만 산란에 유리하지만 광자 에너지도 높아요. 시료에 따라 형광과 광손상을 함께 고려해야 해요.","ko":["여기 파장이 짧으면 라만 세기가 커질 수 있지만 형광이나 시료 손상 위험도 커질 수 있다","여기 파장이 길면 항상 라만 신호와 형광이 모두 더 강해진다","레이저 파장은 라만 신호나 형광에 영향을 주지 않는다","자외선 레이저만 라만 산란을 일으킬 수 있다"]},
+{"id":"w5-10","q":"Which application is especially well suited to Raman spectroscopy in chemical engineering materials?","o":["Graphene defect and structure analysis using D, G, and 2D bands","Measuring boiling point by distillation temperature only","Separating volatile compounds by retention time","Determining molecular mass from ion flight time"],"key":0,"k":"화공 소재 분야에서 라만 분광법이 특히 적합한 응용 사례는 무엇인가?","note":"그래핀의 D 밴드는 결함에 민감하고 G와 2D 밴드는 탄소 결합 구조와 층수 등을 파악하는 데 유용해요.","ko":["D, G, 2D 밴드를 이용한 그래핀의 결함과 구조 분석","증류 온도만으로 끓는점 측정","머무름 시간에 따라 휘발성 화합물 분리","이온의 비행시간으로 분자 질량 결정"]},
+{"id":"MS-1","q":"What physical quantity is used to separate ions in a mass spectrometer?","o":["Molecular volume","Mass-to-charge ratio (m/z)","Optical absorbance","Vibrational frequency"],"key":1,"k":"질량분석기에서 이온을 분리할 때 사용하는 물리량은 무엇인가?","note":"m은 이온의 질량, z는 전하수예요. 같은 질량이어도 전하수가 다르면 m/z가 달라져요.","ko":["분자 부피","질량 대 전하비(m/z)","광학적 흡광도","진동 주파수"]},
+{"id":"MS-2","q":"The table summarizes selected peaks from the EI mass spectrum of methyl tert-butyl ether (MTBE), whose nominal molecular mass is 88 Da. Which statement is correct?","o":["The base peak occurs at m/z 88.","The peak at m/z 73 proves that the neutral molecule has a mass of 73 Da.","All molecules remain intact during EI.","The base peak occurs at m/z 73, and the molecular ion at m/z 88 is not observed."],"key":3,"k":"표는 명목 분자 질량이 88 Da인 메틸 터트뷰틸 에터(MTBE)의 전자 이온화(EI) 질량 스펙트럼에서 일부 피크를 정리한 것이다. 옳은 설명은 무엇인가?","note":"상대 세기 100%인 피크가 기준 피크예요. EI 과정에서 분자가 조각나면 분자 이온 피크가 보이지 않을 수 있어요.","ko":["기준 피크가 m/z 88에서 나타난다.","m/z 73 피크는 중성 분자의 질량이 73 Da임을 증명한다.","EI 과정에서 모든 분자가 쪼개지지 않고 그대로 남는다.","기준 피크는 m/z 73에서 나타나고 m/z 88의 분자 이온은 관측되지 않는다."]},
+{"id":"MS-3","q":"In positive chemical ionization (CI), what ion is formed when a reagent ion transfers a proton to a neutral analyte M?","o":["[M + H]⁺","M⁻","[M − H]⁺","[M + Na]⁺"],"key":0,"k":"양이온 화학 이온화(CI)에서 반응 기체 이온이 중성 분석 물질 M에 양성자 하나를 전달하면 어떤 이온이 생기는가?","note":"중성 분자 M에 H⁺가 결합하면 질량이 약 1 Da 늘고 전하가 +1인 [M + H]⁺가 돼요.","ko":["M에 양성자 하나가 붙은 양이온","M의 음이온","M에서 수소 하나가 빠진 양이온","M에 나트륨 이온이 붙은 양이온"]},
+{"id":"MS-4","q":"A molecule with a neutral mass of 10,000 Da acquires ten protons during electrospray ionization (ESI). Assuming a proton mass of approximately 1 Da, what is the expected m/z?","o":["100.1","1,000","1,001","10,010"],"key":2,"k":"중성 질량이 10,000 Da인 분자가 전기분무 이온화(ESI) 중에 양성자 10개를 얻었다. 양성자 하나의 질량이 약 1 Da일 때 예상되는 m/z는 얼마인가?","note":"양성자 10개의 질량을 먼저 더한 뒤 전하수 10으로 나눠요. m/z = (10,000 + 10 × 1) ÷ 10 = 1,001이에요.","ko":["질량 대 전하비 100.1","질량 대 전하비 1,000","질량 대 전하비 1,001","질량 대 전하비 10,010"]},
+{"id":"MS-5","q":"Which ionization technique is especially suitable for examining the chemical composition of the outer surface of a solid polymer film by sputtering secondary ions?","o":["Electrospray ionization (ESI)","Secondary ion mass spectrometry (SIMS)","Chemical ionization (CI)","Electron ionization (EI)"],"key":1,"k":"이차 이온을 스퍼터링으로 방출시켜 고체 고분자 필름의 최외곽 표면 조성을 조사하기에 특히 적합한 기법은 무엇인가?","note":"SIMS는 표면에 일차 이온을 쏘고 그 충격으로 튀어나온 이차 이온을 분석해요.","ko":["전기분무 이온화(ESI)","이차 이온 질량분석법(SIMS)","화학 이온화(CI)","전자 이온화(EI)"]},
+{"id":"MS-6","q":"In a magnetic-sector analyzer, two singly charged positive ions are accelerated through the same potential difference and enter the same perpendicular magnetic field. If the second ion has four times the mass of the first, how does its trajectory radius compare?","o":["One-fourth as large","One-half as large","Four times as large","Twice as large"],"key":3,"k":"자기 섹터 분석기에서 전하가 각각 +1인 두 이온이 같은 전위차로 가속된 후 진행 방향에 수직인 동일한 자기장에 들어간다. 두 번째 이온의 질량이 첫 번째의 4배라면 궤도 반지름은 몇 배인가?","note":"r = √(2mV/q) ÷ B예요. 전위차, 전하량, 자기장이 같으면 반지름은 √m에 비례하므로 √4 = 2배예요.","ko":["첫 번째의 1/4배","첫 번째의 1/2배","첫 번째의 4배","첫 번째의 2배"]},
+{"id":"MS-7","q":"How does a quadrupole mass analyzer select ions of a particular m/z?","o":["By measuring their optical emission wavelengths","By measuring the time taken to cross a field-free drift region","By applying DC and radio-frequency voltages to produce stable trajectories for a selected m/z range","By measuring cyclotron frequencies in a strong magnetic field"],"key":2,"k":"사중극자 질량 분석기는 특정 m/z의 이온을 어떻게 선택하는가?","note":"네 전극에 직류와 고주파 전압을 함께 걸면 특정 m/z 범위의 이온만 안정적으로 통과해요.","ko":["이온의 빛 방출 파장을 측정한다","장이 없는 비행 구간을 통과하는 시간을 측정한다","직류 및 고주파 전압을 걸어 선택한 m/z 범위의 이온이 안정된 궤적으로 이동하게 한다","강한 자기장 안에서 사이클로트론 주파수를 측정한다"]},
+{"id":"MS-8","q":"In an ideal time-of-flight (TOF) analyzer, ions at m/z 100 and m/z 400 are accelerated through the same potential difference and travel the same distance. If the first ion reaches the detector in 10.0 µs, when does the second arrive?","o":["20.0 µs","2.5 µs","10.0 µs","40.0 µs"],"key":0,"k":"이상적인 비행시간형(TOF) 분석기에서 m/z 100과 400인 이온이 같은 전위차로 가속되어 같은 거리를 이동한다. 첫 번째 이온이 10.0 µs 만에 검출기에 도달하면 두 번째 이온은 언제 도착하는가?","note":"전위차와 이동 거리가 같으면 비행시간은 √(m/z)에 비례해요. 10.0 × √(400 ÷ 100) = 20.0 µs예요.","ko":["20.0마이크로초 후","2.5마이크로초 후","10.0마이크로초 후","40.0마이크로초 후"]},
+{"id":"MS-9","q":"What is the main analytical purpose of tandem mass spectrometry (MS/MS) using two mass-selection stages and a collision cell?","o":["To prevent all fragmentation of the analyte","To select a precursor ion, generate product ions, and analyze their m/z values","To measure only the total current without mass selection","To separate neutral molecules by chromatographic retention time"],"key":1,"k":"두 단계의 질량 선택 과정과 충돌 셀을 사용하는 탠덤 질량분석법(MS/MS)의 주된 분석 목적은 무엇인가?","note":"첫 번째 분석관에서 전구체 이온을 고르고 충돌 셀에서 조각낸 뒤 두 번째 분석관에서 생성물 이온을 분석해요.","ko":["분석 물질이 조각나는 것을 모두 막는 것","전구체 이온을 선택하고 생성물 이온을 만든 다음 그 이온들의 m/z를 분석하는 것","질량 선택 없이 전체 전류만 측정하는 것","크로마토그래피의 머무름 시간으로 중성 분자를 분리하는 것"]},
+];
+</script><script>'use strict';
+const $=id=>document.getElementById(id);
+const paths={
+book:'M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20',
+retry:'M3 11a9 9 0 1 1 2 7M3 5v6h6M12 8v5l3 2',
+mark:'M6 3h12a1 1 0 0 1 1 1v17l-7-4.8L5 21V4a1 1 0 0 1 1-1Z',
+reset:'M3 11a9 9 0 1 1 2 7M3 5v6h6',
+check:'M5 12l5 5L20 7',close:'M6 6l12 12M18 6L6 18',
+cc:'M4 4H20Q22 4 22 6V18Q22 20 20 20H4Q2 20 2 18V6Q2 4 4 4ZM10 10a3 3 0 1 0 0 4M18 10a3 3 0 1 0 0 4',
+down:'M6 9l6 6 6-6',grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z'};
+const svg=(key,w=19)=>'<svg width="'+w+'" height="'+w+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+(w<=16?2.5:1.8)+'" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="'+paths[key]+'"/></svg>';
+function spectrum(){
+ let out='<svg class="wave" aria-hidden="true" viewBox="0 0 440 112" preserveAspectRatio="none"><defs><linearGradient id="fade"><stop stop-color="#61a5ff" stop-opacity="0"/><stop offset=".36" stop-color="#669bff"/><stop offset=".78" stop-color="#36ffdc"/><stop offset="1" stop-color="#45d7d5"/></linearGradient><pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".8" fill="#8fe4f9" opacity=".25"/></pattern><linearGradient id="f"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".62" stop-color="white"/></linearGradient><mask id="m"><rect width="440" height="112" fill="url(#f)"/></mask></defs><rect width="440" height="112" fill="url(#dots)" mask="url(#m)"/>';
+ for(let j=0;j<29;j++){
+  let t=j/28,d='';
+  for(let x=0;x<=440;x+=2){
+   const peak=(c,h,s)=>h*Math.exp(-(((x-c)/s)**2));
+   let y=88+17*t+4*Math.sin(x/27+t*4)-peak(127+t*46,16,29)-peak(197-t*47,40-16*t,19+10*t)-peak(249+t*13,20,10+t*15)-peak(303-43*t,71-21*t,19+17*t)-peak(345+32*t,36,14+13*t)-peak(428-48*t,13,26);
+   d+=(x?'L':'M')+x+' '+y.toFixed(1);
+  }
+  out+='<path d="'+d+'" stroke="url(#fade)" stroke-width="'+(j?0.85:1.6)+'" fill="none" opacity="'+(j?.37-.24*t:.95)+'"/>';
+ }
+ return out+'</svg>';
+}
+const wave=spectrum(),all=bank.map((_,i)=>i),letters='ABCD',key='spectra.quiz.49.v1';
+const topics=['기기분석 기초','신호와 잡음','UV–vis 분광법','적외선 분광법','라만 분광법','질량분석'];
+const topic=i=>i>=40?5:Number(bank[i].id[1])-1;
+const labels=['문제 풀이','오답 노트','북마크'],icons=['book','retry','mark'];
+const fresh=()=>({answers:{},marks:[],index:0,filter:0});
+let state=fresh(),mode=0,review=[],picks={},at=0,filter=0,saved=true;
+try{const loaded=JSON.parse(localStorage.getItem(key));if(loaded&&loaded.answers&&bank[loaded.index]&&Array.isArray(loaded.marks))state=loaded}catch{saved=false}
+function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{saved=false}}
+function wrong(){return all.filter(i=>state.answers[i]!=null&&state.answers[i]!==bank[i].key)}
+const answers=()=>mode?picks:state.answers;
+const pool=()=>mode?review:all;
+const current=()=>mode?at:state.index;
+const scope=()=>mode?filter:state.filter;
+const list=()=>pool().filter(i=>!scope()||topic(i)+1===scope());
+function status(i){return answers()[i]==null?'':answers()[i]===bank[i].key?'good':'bad'}
+const summary=()=>{const ids=list(),yes=ids.filter(i=>status(i)==='good').length,no=ids.filter(i=>status(i)==='bad').length;
+return {ids,yes,no,count:yes+no,n:ids.length,percent:Math.round(100*(yes+no)/ids.length)}};
+const track=p=>'<div class="track"><div style="width:'+p+'%"></div></div>';
+const button=(text,action,cls='',disabled=false)=>`<button type="button" class="btn ${cls}" data-action="${action}" ${disabled?'disabled':''}>${text}</button>`;
+const selected=i=>state.marks.includes(i);
+function renderNav(){
+ $('tabs').innerHTML=labels.map((s,i)=>`<button aria-pressed="${mode===i}" data-mode="${i}">${svg(icons[i])}${s}${i?`<span class="count">${i===1?wrong().length:state.marks.length}</span>`:''}</button>`).join('');
+}
+function panel(){
+ const {ids,yes,no,count,n,percent}=summary();
+ let options=['전체 범위','1주차','2주차','3주차','4주차','5주차','질량분석'].map((s,i)=>i&&!pool().some(j=>topic(j)===i-1)?'':`<option value="${i}" ${scope()===i?'selected':''}>${s}</option>`).join('');
+ return `<div class="row"><h2 id="heading">${mode?labels[mode]+' 현황':'학습 현황'}</h2><button class="reset" data-action="reset">${svg('reset',16)} 다시 풀기</button></div>
+ <div class="row progress"><span><b>${count}</b> / ${n}문제</span><strong>${percent}%</strong></div>${track(percent)}
+ <div class="summary"><div>정답<b>${yes}</b></div><div>오답<b>${no}</b></div><div>남은 문제<b>${n-count}</b></div></div>
+ <div class="row listtop"><h3>문제 목록</h3><div class="picker"><select aria-label="문제 범위">${options}</select>${svg('down',15)}</div></div>
+ <div class="grid">${ids.map(i=>`<button aria-current="${current()===i}" title="${bank[i].id} · ${topics[topic(i)]}" aria-label="${i+1}번 ${({good:'정답',bad:'오답'})[status(i)]||'미응답'}${selected(i)?' 북마크':''}" class="cell ${status(i)} ${selected(i)?'saved':''}" data-go="${i}">${i+1}</button>`).join('')}</div>
+ <div class="legend"><span><i></i>현재</span><span><i></i>정답</span><span><i></i>오답</span><span><i></i>미응답</span></div>`;
+}
+function renderPanel(){
+ const {count,n,percent}=summary();
+ $('mobile').innerHTML=`<button class="resume" data-action="panel"><strong>${count} / ${n}문제</strong>${track(percent)}<span class="sub">${svg('grid',17)} ${scope()?scope()===6?'질량분석':scope()+'주차':'문제 목록'}</span></button>`;
+ $('side').innerHTML=panel().replace('id="heading"','');
+}
+function table(done){return `<table aria-label="MTBE"><thead><tr><th>m/z</th><th>29</th><th>41</th><th>57</th><th>73</th><th>88</th></tr></thead><tbody><tr><th>Relative intensity (%)${done?'<br>상대 세기 (%)':''}</th><td>14</td><td>23</td><td>24</td><td>100</td><td>Not observed${done?'<br>관측 안 됨':''}</td></tr></tbody></table>`}
+function render(){
+ const i=current(),q=bank[i],t=topic(i),pick=answers()[i],done=pick!=null,right=q.key===pick;
+ const {ids,n,count}=summary(),idx=ids.indexOf(i),end=idx===n-1;
+ const next=count===n?'결과 보기':end?'안 푼 문제':'다음 문제';
+ renderNav();renderPanel();
+ $('paper').innerHTML=`<div class="band">${wave}<div class="num"><small>Q.</small>${String(i+1).padStart(2,'0')}</div><div class="tag"><b>${t===5?'MS':(t+1)+'주차'}</b> ${topics[t]}</div>
+ <button aria-label="북마크 ${selected(i)?'해제':'추가'}" class="mark" data-action="mark" aria-pressed="${selected(i)}">${svg('mark',21)}</button></div>
+ <div class="content"><h1 lang="en" class="${q.q.length>105?'long':''}">${q.q}</h1>${done?'<p class="trans prompt">'+q.k+'</p>':''}${i===41?table(done):''}
+ <div class="choices">${q.o.map((o,j)=>{
+ const cls=!done?'':q.key===j?'good':pick===j?'bad':'';
+ return `<button class="choice ${cls}" data-pick="${j}" ${done?'disabled':''}><span class="letter">${letters[j]}</span><span><span class="en" lang="en">${o}</span>${done?'<span class="trans">'+q.ko[j]+'</span>':''}</span><span class="icon">${cls?svg(cls==='good'?'check':'close',15):''}</span>${cls?'<span class="sr">'+(cls==='good'?'정답':'내가 선택한 오답')+'</span>':''}</button>`;
+ }).join('')}</div>
+ ${done?`<div class="note"><div class="status good">${svg('check')}정답 ${letters[q.key]}${right?'':'<span style="color:var(--red)"> · 내가 고른 답 '+letters[pick]+'</span>'}</div>${q.note}</div>`:''}</div>
+ <div class="actions row">${button('이전 문제','prev','',idx===0)}<span class="hint">${!saved?'이 브라우저에서는 기록이 저장되지 않아요':done?(mode?'복습 중 · '+(idx+1)+' / '+n:'풀이 기록 자동 저장'):(svg('cc',20)+'답을 고르면 한글 번역이 표시돼요')}</span>${button(next,count===n?'result':'next','primary')}</div>`;
+}
+function goto(i){if(!list().includes(i))return;if(mode)at=i;else state.index=i;save();render();window.scrollTo(0,0)}
+function choose(j){
+ const i=current();if(answers()[i]!=null)return;
+ answers()[i]=j;save();render();
+ $('live').textContent=(status(i)==='good'?'정답입니다. ':'오답입니다. ')+'정답은 '+letters[bank[i].key]+'. '+bank[i].ko[bank[i].key];
+ const a=document.querySelector('.good.choice').getBoundingClientRect(),b=document.querySelector('[data-pick="'+j+'"]').getBoundingClientRect();
+ const top=Math.min(a.top,b.top),bottom=Math.max(a.bottom,b.bottom);
+ if(bottom>innerHeight-10||top<0)window.scrollBy(0,bottom-top<innerHeight-28?Math.min(top-14,bottom-innerHeight+18):a.top-28);
+}
+const modal=$('modal');
+function popup(html){modal.innerHTML=html;if(!modal.open)modal.showModal()}
+function message(title,body,buttons){popup(`<h2 id="heading">${title}</h2><p>${body}</p><div class="group">${buttons}</div>`)}
+function changeMode(m,custom){
+ if(m===0){mode=0;goto(state.index);return}
+ let ids=custom||(m===1?wrong():[...state.marks].sort((a,b)=>a-b));
+ if(!ids.length){message(m===1?'틀린 문제가 없어요':'북마크가 비어 있어요',m===1?'문제 풀이에서 틀린 문제는 여기에 모여요.':'문제 오른쪽 위의 북마크를 누르면 따로 모아 다시 풀 수 있어요.',button('확인','close','primary'));return}
+ mode=m;review=ids;picks={};filter=0;goto(ids[0]);
+}
+function move(d){const ids=list(),idx=ids.indexOf(current());if(d>0&&idx===ids.length-1){const pending=ids.find(i=>!status(i));if(pending===undefined)act('result');else goto(pending)}else goto(ids[idx+d])}
+function act(a){
+ const i=current(),{ids,yes,no,n}=summary();
+ if(a==='panel')return popup(panel()+'<div style="margin-top:20px" class="group">'+button('닫기','close','primary')+'</div>');
+ modal.close();
+ if(a==='next')move(1);
+ if(a==='prev')move(-1);
+ if(a==='mark'){
+  state.marks=selected(i)?state.marks.filter(v=>v!==i):[...state.marks,i];save();
+  if(mode===2&&!selected(i)){review=review.filter(v=>v!==i);if(!review.length)return changeMode(0);if(!list().length)filter=0;goto(list()[0]);return}
+  render();
+ }
+ if(a==='reset')message('다시 풀까요?',(scope()?'선택한 범위의 ':'현재 모드의 ')+n+'문제에 대한 '+(mode?'복습':'풀이')+' 기록을 지워요. 북마크는 유지돼요.',button('취소','close')+button('다시 풀기','restart','primary'));
+ if(a==='restart'){ids.forEach(j=>delete answers()[j]);save();goto(ids[0])}
+ if(a==='result')message(n+'문제 중 '+yes+'문제 정답',`정답률 ${Math.round(100*yes/n)}% · 오답 ${no}문제`+(mode?'<br>복습 결과는 첫 풀이의 채점 기록과 별도로 계산해요.':''),button('닫기','close')+(mode||scope()?button('전체 문제','all'):'')+(no?button('오답 다시 풀기','redo','primary'):button('다시 풀기','restart','primary')));
+ if(a==='redo')changeMode(1,ids.filter(j=>status(j)==='bad'));
+ if(a==='all'){state.filter=0;changeMode(0)}
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
+ if(d.pick!=null)choose(+d.pick);
+ if(d.go!=null){modal.close();goto(+d.go)}
+ if(d.mode!=null&&+d.mode!==mode)changeMode(+d.mode);
+ if(d.action)act(d.action);
+});
+document.addEventListener('change',e=>{
+ if(e.target.tagName!=='SELECT')return;
+ const x=Number(e.target.value);modal.close();if(mode)filter=x;else state.filter=x;
+ const ids=list();goto(ids.find(i=>!status(i))??ids[0]);
+});
+document.addEventListener('keydown',e=>{
+ if(e.repeat||e.altKey||e.ctrlKey||e.metaKey||modal.open||e.target.tagName==='SELECT')return;
+ if(/^[1-4]$/.test(e.key))choose(+e.key-1);
+ if(/^[a-d]$/i.test(e.key))choose(letters.indexOf(e.key.toUpperCase()));
+ if(e.key==='ArrowRight'||(e.key==='Enter'&&e.target===document.body&&status(current())))move(1);
+ if(e.key==='ArrowLeft')move(-1);
+});
+render();
+</script>
+</body></html>
+
